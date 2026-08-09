@@ -24,6 +24,9 @@ body {
   position: relative;
   overflow-x: hidden;
 }
+body.menu-open {
+  overflow: hidden;
+}
 
 
 
@@ -58,6 +61,8 @@ body {
   align-items: center;
   height: 15vh;
   padding: 0 10%;
+  position: relative;
+  z-index: 9999;
 }
 
 .logo {
@@ -82,7 +87,8 @@ body {
   color: var(--text-main);
   cursor: pointer;
   padding: 8px;
-  z-index: 100;
+  z-index: 10000;
+  position: relative;
 }
 
 .nav-links {
@@ -741,6 +747,13 @@ body {
   display: flex;
   justify-content: center;
 }
+.cta-pill-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
 .cta-pill {
   position: relative;
   width: 100%;
@@ -998,11 +1011,17 @@ body {
   line-height: 0.8;
   margin: 0;
   text-align: center;
-  color: var(--text-main);
   letter-spacing: -0.06em;
   text-transform: lowercase;
   white-space: nowrap;
   overflow: hidden;
+  
+  /* Gradient blend into background */
+  background: linear-gradient(to bottom, var(--text-main) 30%, rgba(5, 3, 1, 0) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 .footer-bar {
   position: absolute;
@@ -1057,14 +1076,19 @@ body {
   .nav-links { 
     display: none; 
     position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(10, 5, 2, 0.95);
-    backdrop-filter: blur(20px);
-    z-index: 90;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background-color: #050301;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(65, 45, 21, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(31, 21, 12, 0.5) 0%, transparent 50%);
+    z-index: 9999;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 40px;
+    overflow: hidden;
   }
   .nav-links.mobile-open {
     display: flex;
