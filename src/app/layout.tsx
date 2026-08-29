@@ -38,16 +38,7 @@ export const metadata: Metadata = {
   creator: "Varksha",
   publisher: "Varksha",
   category: "technology",
-  classification: "Digital Agency, Software Development, AI Video",
-  icons: {
-    icon: [
-      { url: '/favicon.ico' },
-      { url: '/logo.png', type: 'image/png' },
-    ],
-    apple: [
-      { url: '/logo.png' }
-    ]
-  },
+  classification: "Digital Agency, Software Development, SEO & AI Presence",
   robots: {
     index: true,
     follow: true,
@@ -91,6 +82,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico" },
       { url: "/logo.png", type: "image/png" },
     ],
     shortcut: "/logo.png",
