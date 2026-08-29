@@ -8,12 +8,12 @@ const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'itali
 const siteUrl = "https://varksha.com";
 const siteName = "Varksha";
 const siteDescription =
-  "Varksha is a premium creative digital agency specializing in web & app development, AI video production, and technical consultation. We architect scalable software and grow digital products for startups and modern brands.";
+  "Varksha is a technical agency engineering scalable web/app platforms, dominating search with SEO, and integrating AI for modern brands. Let's talk.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Varksha — Creative Digital Agency | Web Dev, AI Video & Consulting",
+    default: "Varksha | Web, App & AI Presence Agency",
     template: "%s | Varksha Digital Agency",
   },
   description: siteDescription,
@@ -39,6 +39,15 @@ export const metadata: Metadata = {
   publisher: "Varksha",
   category: "technology",
   classification: "Digital Agency, Software Development, AI Video",
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/logo.png', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/logo.png' }
+    ]
+  },
   robots: {
     index: true,
     follow: true,
@@ -128,15 +137,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   },
                   description: siteDescription,
                   foundingDate: "2026",
-                  email: "pratikmishra1833@gmail.com",
+                  email: "connect@varksha.com",
                   sameAs: [
                     "https://www.instagram.com/the.daily.build",
                   ],
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    "email": "connect@varksha.com",
+                    "contactType": "customer service"
+                  },
                   areaServed: "Worldwide",
                   knowsAbout: [
                     "Web Development",
                     "App Development",
-                    "AI Video Production",
+                    "SEO & AI Presence",
                     "UI/UX Design",
                     "Technical Consultation",
                     "Software Architecture",
@@ -197,9 +211,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
-                          name: "AI Video Production",
+                          name: "SEO & AI Presence",
                           description:
-                            "Cutting-edge AI model powered high-end commercials, product shoots, and captivating visual storytelling.",
+                            "LLM-optimized architectures and data structures ensuring your brand dominates standard search and AI discovery.",
                         },
                       },
                       {
@@ -223,7 +237,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       name: "What services does Varksha offer?",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Varksha offers three core services: Web & App Development (custom software, UI/UX design, workflow automation), AI Video Production (AI-generated commercials, product shoots, visual storytelling), and Technical Consultation (digital transformation strategy, software architecture planning).",
+                        text: "Varksha offers three core services: Web & App Development, SEO & AI Presence, and Technical Consultation.",
                       },
                     },
                     {
@@ -231,7 +245,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       name: "How can I contact Varksha?",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "You can reach Varksha by emailing pratikmishra1833@gmail.com or by following @the.daily.build on Instagram.",
+                        text: "You can reach Varksha by emailing connect@varksha.com or by following @the.daily.build on Instagram.",
                       },
                     },
                     {
@@ -239,17 +253,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       name: "What is Varksha?",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Varksha is a creative digital agency founded in 2026, rooted in a transparent, community-first approach. We specialize in building premium software and AI video solutions for startups and modern brands.",
+                        text: "Varksha is a specialized technical agency with web development at our core. We build high-performance, custom web applications and augment them with industry-leading SEO and AI presence strategies.",
                       },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Does Varksha do AI video production?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Yes. Varksha uses cutting-edge AI models to produce high-end commercials, product videos, and UGC-style content that is both cost-effective and visually compelling.",
-                      },
-                    },
+                    }
                   ],
                 },
               ],
