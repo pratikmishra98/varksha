@@ -11,6 +11,7 @@ import { createPop } from "@/components/popSound";
 import { playWordIntro } from "@/components/wordIntro";
 import { useLenis } from "lenis/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Volume2 } from "lucide-react";
 
 // "found." is a window onto the client work. Scrolling flies through the letter "u" into it.
 
@@ -31,6 +32,9 @@ export default function Hero() {
   const word = useRef<SVGTextElement>(null);
   const ruler = useRef<SVGTextElement>(null);
   const glass = useRef<SVGGElement>(null);
+  // True while the browser is holding the pops back, which offers a button to hear them.
+  const [muted, setMuted] = useState(false);
+  const replay = useRef<() => void>(() => {});
   const jelly = useRef<ReturnType<typeof createJelly> | null>(null);
   // The word's transform has two parts: where scrolling has flown to, and how stretched it is.
   const shape = useRef({ fly: "", stretch: 0 });
@@ -169,6 +173,14 @@ export default function Hero() {
       stopIntro();
       stopIntro = playWordIntro(text, ruler.current!, glass.current!, pop.play);
     };
+    replay.current = () => {
+      pop.unlock().then(() => {
+        setMuted(false);
+        intro();
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!still && window.scrollY <= 4) setMuted(!pop.audible());
+      });
+    };
     jelly.current = createJelly((stretch) => {
       shape.current.stretch = stretch;
       shapeWord();
@@ -280,6 +292,12 @@ export default function Hero() {
           </text>
         </svg>
 
+        {muted && (
+          <button type="button" className="sound" onClick={() => replay.current()}>
+            <Volume2 size={16} aria-hidden="true" />
+            Play with sound
+          </button>
+        )}
         <div className="hero-copy">
           <h1 id="hero-heading">
             <span className="lead">We build websites that get</span>{" "}

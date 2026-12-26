@@ -23,6 +23,8 @@ export function createPop(src: string) {
   window.addEventListener("touchend", unlock); // iPhones count a lifted finger, not a swipe's start
 
   return {
+    unlock,
+    audible: () => context.state === "running",
     // Each letter a little higher than the one before.
     play(i: number, loudness = 0.55) {
       if (!sound || context.state !== "running") return;

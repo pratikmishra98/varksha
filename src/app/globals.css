@@ -621,3 +621,6 @@ html:has(.loader:not(.done)) .pipeline * { animation-play-state: paused; }
 
 /* The small pipeline rests once the page has been scrolled. */
 .hero-view:not([data-stage="start"]) .pipeline * { animation-play-state: paused; }
+
+.sound { position: absolute; right: var(--gutter); bottom: 24px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: transparent; color: var(--white); font: 600 0.85rem var(--font-sans), sans-serif; cursor: pointer; opacity: var(--clear, 1); }
+.sound:hover { background: rgba(255, 255, 255, 0.14); }
