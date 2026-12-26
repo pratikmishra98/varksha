@@ -32,9 +32,11 @@ export function startSlopPhysics(root: HTMLElement) {
   });
   let lastFloor = Infinity;
   let frame = 0;
+  let stirred = performance.now(); // the last scroll or resize
 
+  // Measuring and moving every frame costs phones dearly, so it runs only around a scroll.
   const step = () => {
-    frame = requestAnimationFrame(step);
+    frame = performance.now() - stirred < 2500 ? requestAnimationFrame(step) : 0;
     const work = document.getElementById("work");
     const hero = root.closest<HTMLElement>(".hero");
     if (!work || !hero || hero.getBoundingClientRect().bottom < 0) return;
@@ -147,8 +149,17 @@ export function startSlopPhysics(root: HTMLElement) {
     });
   };
 
-  frame = requestAnimationFrame(step);
+  const wake = () => {
+    stirred = performance.now();
+    if (!frame) frame = requestAnimationFrame(step);
+  };
+  window.addEventListener("scroll", wake, { passive: true });
+  window.addEventListener("resize", wake);
+  document.fonts.ready.then(wake);
+  wake();
   return () => {
+    window.removeEventListener("scroll", wake);
+    window.removeEventListener("resize", wake);
     cancelAnimationFrame(frame);
     tap.close();
   };

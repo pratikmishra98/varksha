@@ -42,15 +42,6 @@ export const shots = {
 
 export const projects = [
   {
-    id: "richh",
-    name: "Richh Street Coffee",
-    kind: "Website and SEO for a rooftop café in Pune",
-    url: "https://richhstreetcoffee.com/",
-    domain: "richhstreetcoffee.com",
-    tone: "sun",
-    screens: [shots.richhDesktop, shots.richhPhone],
-  },
-  {
     id: "ajinkya",
     name: "Ajinkya Jadhav",
     kind: "Portfolio for a wedding and fashion photographer",
@@ -58,6 +49,15 @@ export const projects = [
     domain: "ajinkyajadhav.co.in",
     tone: "sky",
     screens: [shots.ajinkyaDesktop, shots.ajinkyaPhone],
+  },
+  {
+    id: "richh",
+    name: "Richh Street Coffee",
+    kind: "Website and SEO for a rooftop café in Pune",
+    url: "https://richhstreetcoffee.com/",
+    domain: "richhstreetcoffee.com",
+    tone: "sun",
+    screens: [shots.richhDesktop, shots.richhPhone],
   },
   {
     id: "pakhis",

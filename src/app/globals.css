@@ -597,3 +597,14 @@ main { overflow-x: clip; }
 @media (max-width: 900px) { .brand span { font-size: 1.35rem; } .brand img { width: 32px; } }
 @media (max-width: 420px) { .brand span { font-size: 1.15rem; } .brand img { width: 28px; } .header-inner .brand { gap: 6px; } .header-cta { gap: 6px; padding-left: 12px; font-size: 0.85rem; } .header-cta span { width: 32px; height: 32px; } }
 @media (max-width: 360px) { .header-cta { padding: 0 12px; } }
+
+/* Phones and tablets: blur and SVG filters are redrawn on every scroll frame there, which is
+   what makes a page stutter. The glass is drawn with plain edges and fills instead. */
+@media (pointer: coarse) {
+  .sheet text[filter], .sheet circle[filter] { filter: none; fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2px; }
+  .card::after, .service::after, .header-inner::before, .nav.open, .scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header-inner::before { background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(236, 238, 255, 0.95)); }
+  .nav.open { background: linear-gradient(150deg, #f4f5ff, #dfe3ff); }
+  .pipeline, .pipeline .lit { filter: none; }
+  .hero-view:not([data-stage="start"]) .pipeline * { animation-play-state: paused; }
+}

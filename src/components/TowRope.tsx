@@ -37,6 +37,7 @@ export default function TowRope() {
 
       svg.style.visibility = show > 0 && end > 40 ? "visible" : "hidden";
       svg.style.opacity = String(show);
+      if (svg.style.visibility === "hidden") return;
       const line = `M ${x} ${grip} Q ${x + sway} ${(grip + end) / 2} ${x} ${end}`;
       ropes.forEach((rope) => rope.setAttribute("d", line));
       // The twist runs upward as the rope is taken in.
