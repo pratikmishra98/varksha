@@ -16,10 +16,8 @@ export default function TowRope() {
     const twist = svg.querySelector<SVGPathElement>(".rope-twist")!;
     const hand = svg.querySelector<SVGGElement>(".hand")!;
     const knot = svg.querySelector<SVGGElement>(".knot")!;
-    let frame = 0;
 
     const draw = () => {
-      frame = 0;
       const hero = svg.closest<HTMLElement>(".hero");
       const work = document.getElementById("work");
       if (!hero || !work) return;
@@ -45,17 +43,13 @@ export default function TowRope() {
       hand.setAttribute("transform", `translate(${x} ${grip}) scale(${window.innerWidth < 900 ? 1 : 1.3})`);
       knot.setAttribute("transform", `translate(${x} ${end})`);
     };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
 
     draw();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", draw);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      window.removeEventListener("scroll", draw);
+      window.removeEventListener("resize", draw);
     };
   }, []);
 

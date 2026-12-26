@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import DealIn from "@/components/DealIn";
 import Steps from "@/components/Steps";
 import Finale from "@/components/Finale";
+import Loader from "@/components/Loader";
 import WhatsAppFloat from "@/components/WhatsApp";
 import SmoothScroll from "@/components/SmoothScroll";
 import WorkStack from "@/components/WorkStack";
@@ -78,6 +79,7 @@ export default function Home() {
         Skip to content
       </a>
       <SmoothScroll />
+      <Loader />
       <Header />
 
       <main id="main">

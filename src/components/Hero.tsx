@@ -5,12 +5,12 @@ import ButtonWithIcon from "@/components/ui/button-with-icon";
 import CodeFactory from "@/components/CodeFactory";
 import SlopDoodles from "@/components/SlopDoodles";
 import TowRope from "@/components/TowRope";
+import { afterLoader } from "@/components/afterLoader";
 import { createJelly } from "@/components/jelly";
 import { createPop } from "@/components/popSound";
 import { playWordIntro } from "@/components/wordIntro";
 import { useLenis } from "lenis/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
 
 // "found." is a window onto the client work. Scrolling flies through the letter "u" into it.
 
@@ -31,9 +31,6 @@ export default function Hero() {
   const word = useRef<SVGTextElement>(null);
   const ruler = useRef<SVGTextElement>(null);
   const glass = useRef<SVGGElement>(null);
-  // True while the browser is holding the pops back, which offers a button to hear them.
-  const [muted, setMuted] = useState(false);
-  const replay = useRef<() => void>(() => {});
   const jelly = useRef<ReturnType<typeof createJelly> | null>(null);
   // The word's transform has two parts: where scrolling has flown to, and how stretched it is.
   const shape = useRef({ fly: "", stretch: 0 });
@@ -172,12 +169,6 @@ export default function Hero() {
       stopIntro();
       stopIntro = playWordIntro(text, ruler.current!, glass.current!, pop.play);
     };
-    replay.current = () => {
-      pop.unlock().then(() => {
-        setMuted(false);
-        intro();
-      });
-    };
     jelly.current = createJelly((stretch) => {
       shape.current.stretch = stretch;
       shapeWord();
@@ -214,9 +205,12 @@ export default function Hero() {
     document.fonts.ready.then(() => {
       place();
       if (cancelled) return;
-      intro();
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!still && window.scrollY <= 4) setMuted(!pop.audible());
+      // The letters wait, unseen, until the loader has opened.
+      glass.current?.classList.add("waiting");
+      afterLoader().then(() => {
+        if (cancelled) return;
+        intro();
+      });
     });
     const resize = new ResizeObserver(place);
     resize.observe(root);
@@ -249,35 +243,13 @@ export default function Hero() {
             </text>
           </mask>
           <rect className="cover" width="100%" height="100%" mask="url(#cut)" />
-          {/* Liquid glass: a bright bevelled rim, a soft shadow and a sheen over the letters. */}
+          {/* Glass: a bright rim and a sheen over the letters. No SVG filters, which stutter. */}
           <defs>
-            <filter id="liquid" x="-40%" y="-20%" width="180%" height="150%" colorInterpolationFilters="sRGB">
-              <feOffset in="SourceAlpha" dx="5" dy="7" result="down" />
-              <feGaussianBlur in="down" stdDeviation="3" result="downSoft" />
-              <feComposite in="SourceAlpha" in2="downSoft" operator="out" result="topRim" />
-              <feFlood floodColor="#ffffff" floodOpacity="0.65" />
-              <feComposite in2="topRim" operator="in" result="topLight" />
-              <feOffset in="SourceAlpha" dx="-4" dy="-6" result="up" />
-              <feGaussianBlur in="up" stdDeviation="4" result="upSoft" />
-              <feComposite in="SourceAlpha" in2="upSoft" operator="out" result="lowRim" />
-              <feFlood floodColor="#ffffff" floodOpacity="0.4" />
-              <feComposite in2="lowRim" operator="in" result="lowLight" />
-              <feMorphology in="SourceAlpha" operator="erode" radius="1.5" result="inner" />
-              <feComposite in="SourceAlpha" in2="inner" operator="out" result="edge" />
-              <feFlood floodColor="#ffffff" floodOpacity="0.55" />
-              <feComposite in2="edge" operator="in" result="outline" />
-              <feOffset in="SourceAlpha" dy="14" result="drop" />
-              <feGaussianBlur in="drop" stdDeviation="12" result="dropSoft" />
-              <feComposite in="dropSoft" in2="SourceAlpha" operator="out" result="cast" />
-              <feFlood floodColor="#070d55" floodOpacity="0.3" />
-              <feComposite in2="cast" operator="in" result="shadow" />
-              <feMerge>
-                <feMergeNode in="shadow" />
-                <feMergeNode in="lowLight" />
-                <feMergeNode in="topLight" />
-                <feMergeNode in="outline" />
-              </feMerge>
-            </filter>
+            <linearGradient id="rim" x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity="1" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0.9" />
+            </linearGradient>
             <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#fff" stopOpacity="0.2" />
               <stop offset="0.42" stopColor="#fff" stopOpacity="0.05" />
@@ -294,7 +266,7 @@ export default function Hero() {
                   </tspan>
                 ))}
               </text>
-              <text className="pane" textAnchor="middle" fill="#000" filter="url(#liquid)">
+              <text className="pane" textAnchor="middle" fill="none" stroke="url(#rim)" strokeWidth="2.5">
                 {Array.from("found.", (letter) => (
                   <tspan key={letter} fillOpacity="0">
                     {letter}
@@ -308,12 +280,6 @@ export default function Hero() {
           </text>
         </svg>
 
-        {muted && (
-          <button type="button" className="sound" onClick={() => replay.current()}>
-            <Volume2 size={16} aria-hidden="true" />
-            Play with sound
-          </button>
-        )}
         <div className="hero-copy">
           <h1 id="hero-heading">
             <span className="lead">We build websites that get</span>{" "}

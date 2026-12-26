@@ -1,5 +1,5 @@
 /* Short sounds: the pop for each letter landing and the tap for each drawing bumped. Browsers stay silent until the visitor has clicked or pressed
-   a key, so `audible` says whether a pop would be heard right now. */
+   a key, so nothing is heard before then. */
 
 export function createPop(src: string) {
   const context = new AudioContext();
@@ -20,10 +20,9 @@ export function createPop(src: string) {
   const unlock = () => context.resume();
   window.addEventListener("pointerdown", unlock);
   window.addEventListener("keydown", unlock);
+  window.addEventListener("touchend", unlock); // iPhones count a lifted finger, not a swipe's start
 
   return {
-    unlock,
-    audible: () => context.state === "running",
     // Each letter a little higher than the one before.
     play(i: number, loudness = 0.55) {
       if (!sound || context.state !== "running") return;
@@ -38,6 +37,7 @@ export function createPop(src: string) {
     close() {
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
+      window.removeEventListener("touchend", unlock);
       context.close();
     },
   };

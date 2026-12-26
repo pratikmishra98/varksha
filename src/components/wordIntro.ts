@@ -99,7 +99,7 @@ export function playWordIntro(word: SVGTextElement, ruler: SVGTextElement, glass
   panes.forEach((pane) => {
     const circle = document.createElementNS(SVG, "circle");
     circle.setAttribute("r", String(r));
-    for (const name of ["fill", "filter"]) {
+    for (const name of ["fill", "stroke", "stroke-width"]) {
       const value = pane.getAttribute(name);
       if (value) circle.setAttribute(name, value);
     }
