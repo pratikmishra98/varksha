@@ -1,44 +1,47 @@
-import type { Metadata } from "next";
-import { Playfair_Display } from 'next/font/google';
-import CustomCursor from '@/components/CustomCursor';
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin } from "next/font/google";
+import { faqs, projects } from "@/lib/content";
 import "./globals.css";
 
-const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'italic'] });
+export const viewport: Viewport = { themeColor: "#2436d9", colorScheme: "light" };
+
+const font = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans" });
 
 const siteUrl = "https://varksha.com";
 const siteName = "Varksha";
+const siteTitle = "Varksha · Websites that get found. SEO, AEO, GEO";
 const siteDescription =
-  "Varksha is a technical agency engineering scalable web/app platforms, dominating search with SEO, and integrating AI for modern brands. Let's talk.";
+  "Varksha builds fast websites and apps that get found on Google and in AI answers, with SEO, AEO and GEO built in.";
+// Shown when the link is shared. The wide card comes first; the square one is for apps that prefer it.
+const cards = [
+  { url: "/og/card.png", width: 1200, height: 630, alt: "Varksha. We build websites that get found.", type: "image/png" },
+  { url: "/og/card-square.png", width: 1200, height: 1200, alt: "Varksha. We build websites that get found.", type: "image/png" },
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Varksha | Web, App & AI Presence Agency",
-    template: "%s | Varksha Digital Agency",
+    default: siteTitle,
+    template: "%s | Varksha",
   },
   description: siteDescription,
   keywords: [
-    "digital agency",
     "web development",
     "app development",
-    "AI video production",
-    "UGC video",
+    "SEO",
+    "answer engine optimization",
+    "AEO",
+    "generative engine optimization",
+    "GEO",
+    "AI search visibility",
     "technical consultation",
-    "software development",
-    "startup agency",
-    "creative agency India",
-    "UI UX design",
-    "scalable software",
-    "AI commercials",
-    "brand growth",
-    "the daily build",
-    "varksha",
+    "Varksha",
   ],
   authors: [{ name: "Varksha", url: siteUrl }],
   creator: "Varksha",
   publisher: "Varksha",
   category: "technology",
-  classification: "Digital Agency, Software Development, SEO & AI Presence",
+  classification: "Web and app development, SEO, AEO, GEO",
   robots: {
     index: true,
     follow: true,
@@ -60,48 +63,27 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName,
-    title: "Varksha — Creative Digital Agency | Web Dev, AI Video & Consulting",
+    title: siteTitle,
     description: siteDescription,
-    images: [
-      {
-        url: `${siteUrl}/logo.png`,
-        width: 1200,
-        height: 630,
-        alt: "Varksha — Creative Digital Agency",
-        type: "image/png",
-      },
-    ],
+    images: cards,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Varksha — Creative Digital Agency",
+    title: siteTitle,
     description: siteDescription,
-    images: [`${siteUrl}/logo.png`],
+    images: [cards[0]],
     creator: "@thedailybuild",
     site: "@thedailybuild",
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/logo.png", type: "image/png" },
-    ],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
-    other: [
-      { rel: "mask-icon", url: "/logo.png" },
-    ],
+    icon: [{ url: "/icons/tab.svg", type: "image/svg+xml" }],
+    apple: "/icons/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
-  verification: {
-    google: "",
-  },
   other: {
-    "theme-color": "#000000",
-    "color-scheme": "dark",
-    "msapplication-TileColor": "#000000",
-    "msapplication-TileImage": "/logo.png",
+    "msapplication-TileColor": "#2436d9",
     "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-status-bar-style": "default",
     "apple-mobile-web-app-title": "Varksha",
     "application-name": "Varksha",
     "format-detection": "telephone=no",
@@ -110,7 +92,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={playfair.className}>
+    <html lang="en" className={font.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -125,14 +107,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   url: siteUrl,
                   logo: {
                     "@type": "ImageObject",
-                    url: `${siteUrl}/logo.png`,
+                    url: `${siteUrl}/icons/icon-512.png`,
                   },
                   description: siteDescription,
                   foundingDate: "2026",
                   email: "connect@varksha.com",
-                  sameAs: [
-                    "https://www.instagram.com/the.daily.build",
-                  ],
                   contactPoint: {
                     "@type": "ContactPoint",
                     "email": "connect@varksha.com",
@@ -142,7 +121,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   knowsAbout: [
                     "Web Development",
                     "App Development",
-                    "SEO & AI Presence",
+                    "Search engine optimization",
+                    "Answer engine optimization",
+                    "Generative engine optimization",
                     "UI/UX Design",
                     "Technical Consultation",
                     "Software Architecture",
@@ -161,7 +142,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@type": "WebPage",
                   "@id": `${siteUrl}/#webpage`,
                   url: siteUrl,
-                  name: "Varksha — Creative Digital Agency",
+                  name: siteTitle,
+                  primaryImageOfPage: `${siteUrl}/og/card.png`,
                   isPartOf: { "@id": `${siteUrl}/#website` },
                   about: { "@id": `${siteUrl}/#organization` },
                   description: siteDescription,
@@ -221,34 +203,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   },
                 },
                 {
+                  "@type": "ItemList",
+                  "@id": `${siteUrl}/#work`,
+                  name: "Selected work",
+                  itemListElement: projects.map((project, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    item: { "@type": "CreativeWork", name: project.name, description: project.kind, url: project.url, creator: { "@id": `${siteUrl}/#organization` } },
+                  })),
+                },
+                {
                   "@type": "FAQPage",
                   "@id": `${siteUrl}/#faq`,
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: "What services does Varksha offer?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Varksha offers three core services: Web & App Development, SEO & AI Presence, and Technical Consultation.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "How can I contact Varksha?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "You can reach Varksha by emailing connect@varksha.com or by following @the.daily.build on Instagram.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "What is Varksha?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Varksha is a specialized technical agency with web development at our core. We build high-performance, custom web applications and augment them with industry-leading SEO and AI presence strategies.",
-                      },
-                    }
-                  ],
+                  mainEntity: faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                  })),
                 },
               ],
             }),
@@ -256,7 +227,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body>
-        <CustomCursor />
         {children}
       </body>
     </html>
